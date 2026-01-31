@@ -1,0 +1,41 @@
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    /* Earth Tone Palette */
+    --bg-primary: #F5F2EB;
+    /* Warm Beige/Cream */
+    --bg-secondary: #E8E4D9;
+    /* Darker Beige */
+    --bg-surface: #FFFFFF;
+    /* White */
+
+    --text-primary: #4A4036;
+    /* Dark Brown */
+    --text-secondary: #786C5E;
+    /* Medium Brown */
+
+    --accent-primary: #8C9A88;
+    /* Sage Green */
+    --accent-hover: #A4AC86;
+    /* Light Olive */
+    --accent-secondary: #D4A373;
+    /* Soft Terracotta */
+
+    --shadow-soft: 0 4px 20px rgba(74, 64, 54, 0.08);
+    --radius-md: 12px;
+    --radius-sm: 8px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}

@@ -1,0 +1,316 @@
+.editor-layout {
+    display: flex;
+    height: 100vh;
+    background-color: var(--bg-primary);
+}
+
+.sidebar {
+    width: 280px;
+    background-color: var(--bg-secondary);
+    padding: 24px;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+    z-index: 10;
+}
+
+.sidebar h3 {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--bg-primary);
+}
+
+.editor-header {
+    height: 64px;
+    background-color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.file-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-name::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+}
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.blame-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s ease;
+}
+
+.blame-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.blame-btn.active {
+    background-color: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+.language-selector select {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s ease;
+}
+
+.language-selector select:hover {
+    border-color: var(--accent-primary);
+}
+
+.current-user-display {
+    background-color: var(--bg-surface);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-soft);
+}
+
+.current-user-display strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.editor-container {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    /* Monaco handles its own padding */
+}
+
+.user-list {
+    flex-grow: 1;
+}
+
+.user-list h4 {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.user-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.user-list li {
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.user-list li:hover {
+    transform: translateX(2px);
+}
+
+.user-list li.typing {
+    border-left: 3px solid var(--accent-primary);
+}
+
+.typing-indicator {
+    color: var(--accent-primary);
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+.exit-btn {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: var(--bg-surface);
+    color: var(--accent-secondary);
+    border: 1px solid var(--accent-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: 100%;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.exit-btn:hover {
+    background-color: var(--accent-secondary);
+    color: white;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Notifications */
+.notifications-container {
+    position: absolute;
+    top: 80px;
+    right: 32px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.notification-toast {
+    background-color: var(--text-primary);
+    color: var(--bg-surface);
+    padding: 12px 24px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s ease-out;
+    font-size: 0.9rem;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(74, 64, 54, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 32px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 360px;
+    text-align: center;
+    border: none;
+}
+
+.modal h3 {
+    margin-top: 0;
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.modal p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.modal-actions button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-accept {
+    background-color: var(--accent-primary);
+    color: white;
+}
+
+.btn-accept:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-reject {
+    background-color: transparent;
+    color: var(--accent-secondary);
+    border: 1px solid var(--accent-secondary) !important;
+}
+
+.btn-reject:hover {
+    background-color: rgba(212, 163, 115, 0.1);
+}

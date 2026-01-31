@@ -1,0 +1,52 @@
+<div class="editor-layout">
+    <div class="sidebar">
+        <h3>Collaborative Session</h3>
+
+        <div class="current-user-display" *ngIf="currentUserName">
+            Logged in as: <strong>{{ currentUserName }}</strong>
+        </div>
+        <!-- User list will go here -->
+        <div class="user-list">
+            <h4>Active Users</h4>
+            <ul>
+                <li *ngFor="let user of activeUsersList" [class.typing]="user.isTyping">
+                    {{ user.name }}
+                    <span *ngIf="user.isTyping" class="typing-indicator">...</span>
+                </li>
+            </ul>
+        </div>
+        <button class="exit-btn" (click)="exit()">Exit Session</button>
+    </div>
+
+    <div class="main-content">
+        <div class="editor-header">
+            <span class="file-name">EDIT JS code</span>
+            <div class="language-selector">
+                <button class="blame-btn" [class.active]="showBlame" (click)="toggleBlame()" title="Toggle Git Blame">
+                    <span *ngIf="!showBlame">Show Blame</span>
+                    <span *ngIf="showBlame">Hide Blame</span>
+                </button>
+            </div>
+        </div>
+        <div class="editor-container" #editorContainer></div>
+    </div>
+
+    <div class="notifications-container">
+        <div *ngFor="let note of notifications" class="notification-toast">
+            {{ note }}
+        </div>
+    </div>
+
+    <!-- Voting Modal -->
+    <div class="modal-overlay" *ngIf="votingRequest">
+        <div class="modal">
+            <h3>Language Change Request</h3>
+            <p><strong>{{ votingRequest.requester }}</strong> wants to change the language to <strong>{{
+                    votingRequest.language | titlecase }}</strong>.</p>
+            <div class="modal-actions">
+                <button class="btn-accept" (click)="vote(true)">Accept</button>
+                <button class="btn-reject" (click)="vote(false)">Reject</button>
+            </div>
+        </div>
+    </div>
+</div>
